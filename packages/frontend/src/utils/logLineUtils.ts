@@ -15,15 +15,15 @@ export function getLogLineClass(level: string | undefined): string {
   const n = normalizeLogLevel(level);
   switch (n) {
     case "success":
-      return "text-success-400";
+      return "text-fg-success";
     case "warning":
-      return "text-yellow-400";
+      return "text-fg-warn";
     case "error":
-      return "text-red-400";
+      return "text-fg-danger";
     case "info":
-      return "text-surface-400";
+      return "text-fg-muted";
     default:
-      return "text-surface-400";
+      return "text-fg-muted";
   }
 }
 

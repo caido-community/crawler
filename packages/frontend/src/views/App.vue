@@ -13,7 +13,7 @@ const { navItems, component } = useAppNavigation();
     <ConfirmDialog />
     <MenuBar class="h-12 gap-2" :model="navItems">
       <template #start>
-        <div class="px-2 font-bold text-gray-300">Crawler</div>
+        <div class="px-2 font-bold text-fg-default">Crawler</div>
       </template>
 
       <template #item="{ item }">
@@ -23,7 +23,7 @@ const { navItems, component } = useAppNavigation();
           size="small"
           :text="!item.isActive?.()"
           :label="item.label"
-          class="!border-surface-700"
+          class="!border-line-subtle"
           @mousedown="item.command?.()"
         />
       </template>

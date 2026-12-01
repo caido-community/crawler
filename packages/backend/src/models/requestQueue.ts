@@ -3,7 +3,7 @@
  */
 
 import { Request } from "./request";
-import type { RequestOptions } from "./types";
+import type { RequestData, RequestOptions } from "./types";
 
 export interface QueueStats {
   pending: number;
@@ -367,8 +367,8 @@ export class RequestQueue {
    * Exports the queue state for persistence
    */
   toJSON(): {
-    pending: ReturnType<Request["toJSON"]>[];
-    retryQueue: ReturnType<Request["toJSON"]>[];
+    pending: RequestData[];
+    retryQueue: RequestData[];
     completed: string[];
   } {
     return {
@@ -383,8 +383,8 @@ export class RequestQueue {
    */
   static fromJSON(
     data: {
-      pending: ReturnType<Request["toJSON"]>[];
-      retryQueue: ReturnType<Request["toJSON"]>[];
+      pending: RequestData[];
+      retryQueue: RequestData[];
       completed: string[];
     },
     options?: RequestQueueOptions,

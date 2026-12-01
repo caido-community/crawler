@@ -352,7 +352,7 @@ class CrawlerServiceClass {
         kind: "Ok",
         value: Array.from({ length: count }, (_, i) => ({
           agentId: i + 1,
-          status: "paused" as CrawlJobAgentStatus,
+          status: "paused",
         })),
       };
     }

@@ -9,7 +9,7 @@ import { useJobsStore } from "@/stores/jobs";
 import type { CrawlJob } from "@/types";
 import { getProgressPercent, getStatusColor } from "@/utils/crawlJobStatus";
 
-const props = defineProps<{
+const { job, selectedAgentIndex } = defineProps<{
   job: CrawlJob;
   selectedAgentIndex: number;
 }>();
@@ -20,40 +20,39 @@ defineEmits<{
 
 const jobsStore = useJobsStore();
 
-const progress = computed(() => getProgressPercent(props.job));
-const isRunning = computed(() => props.job.status === "running");
-const isPaused = computed(() => props.job.status === "paused");
+const progress = computed(() => getProgressPercent(job));
+const isRunning = computed(() => job.status === "running");
+const isPaused = computed(() => job.status === "paused");
 const isDone = computed(
-  () => props.job.status === "completed" || props.job.status === "cancelled",
+  () => job.status === "completed" || job.status === "cancelled",
 );
 
 const recrawl = () => {
-  jobsStore.startCrawl(props.job.targetUrl);
+  jobsStore.startCrawl(job.targetUrl);
 };
 </script>
 
 <template>
   <Card
-    class="h-full"
+    class="h-full min-h-0"
     :pt="{
       body: { class: 'h-full p-0 min-h-0' },
       content: { class: 'h-full flex flex-col' },
-      header: { class: 'bg-surface-800' },
-      root: { style: 'min-height: 0' },
+      header: { class: 'bg-surface-raised' },
     }"
   >
     <template #header>
       <div class="flex items-center justify-between gap-4 px-4 pt-4">
         <div class="flex items-center gap-3">
-          <span class="text-base font-medium text-surface-200">{{
+          <span class="text-body font-medium text-fg-default">{{
             job.title ?? job.host
           }}</span>
-          <span class="text-xs text-surface-400 font-mono">{{ job.id }}</span>
+          <span class="text-caption text-fg-muted font-mono">{{ job.id }}</span>
           <div class="flex items-center gap-2">
             <div
               :class="['w-2 h-2 rounded-full', getStatusColor(job.status)]"
             />
-            <span class="text-xs text-surface-300 uppercase tracking-wide">
+            <span class="text-caption text-fg-subtle uppercase">
               {{ job.status }}
             </span>
           </div>
@@ -63,7 +62,7 @@ const recrawl = () => {
           <Button
             v-if="isRunning"
             label="Pause"
-            severity="secondary"
+            severity="contrast"
             outlined
             size="small"
             icon="fas fa-pause"
@@ -72,7 +71,7 @@ const recrawl = () => {
           <Button
             v-if="isPaused"
             label="Resume"
-            severity="secondary"
+            severity="contrast"
             outlined
             size="small"
             icon="fas fa-play"
@@ -90,7 +89,7 @@ const recrawl = () => {
           <Button
             v-if="isDone"
             label="Recrawl"
-            severity="secondary"
+            severity="contrast"
             outlined
             size="small"
             icon="fas fa-redo"
@@ -119,10 +118,10 @@ const recrawl = () => {
           class="flex flex-col gap-3 w-full"
         >
           <div class="flex items-center justify-between">
-            <span class="text-sm text-surface-300 font-medium"
+            <span class="text-caption text-fg-subtle font-medium"
               >Crawl progress</span
             >
-            <span class="text-sm text-surface-200 font-mono font-semibold">
+            <span class="text-caption text-fg-default font-mono font-bold">
               {{ progress }}%
             </span>
           </div>
@@ -131,29 +130,31 @@ const recrawl = () => {
             class="w-full h-2"
             :show-value="false"
             :pt="{
-              root: { class: 'bg-surface-700 rounded-full overflow-hidden' },
+              root: {
+                class: 'bg-fill-neutral-subtle rounded-full overflow-hidden',
+              },
               value: {
                 class:
                   job.status === 'completed'
-                    ? 'h-full transition-all duration-300 ease-out bg-success-500'
+                    ? 'h-full transition-all duration-300 ease-out bg-fill-success'
                     : job.status === 'cancelled'
-                      ? 'h-full transition-all duration-300 ease-out bg-orange-500'
-                      : 'h-full transition-all duration-300 ease-out bg-secondary-400',
+                      ? 'h-full transition-all duration-300 ease-out bg-fill-warn'
+                      : 'h-full transition-all duration-300 ease-out bg-fill-secondary',
               },
             }"
           />
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 text-xs">
+        <div class="flex flex-wrap items-center gap-4 text-caption">
           <div class="flex items-center gap-2">
-            <span class="text-surface-400">Crawled:</span>
-            <span class="text-surface-200 font-mono font-medium">{{
+            <span class="text-fg-muted">Crawled:</span>
+            <span class="text-fg-default font-mono font-medium">{{
               job.crawledUrls
             }}</span>
           </div>
           <div class="flex items-center gap-2">
-            <span class="text-surface-400">Discovered:</span>
-            <span class="text-surface-200 font-mono font-medium">{{
+            <span class="text-fg-muted">Discovered:</span>
+            <span class="text-fg-default font-mono font-medium">{{
               job.discoveredUrls
             }}</span>
           </div>
@@ -161,8 +162,8 @@ const recrawl = () => {
             v-if="job.agentCount !== undefined"
             class="flex items-center gap-2"
           >
-            <span class="text-surface-400">Agents:</span>
-            <span class="text-surface-200 font-mono font-medium">{{
+            <span class="text-fg-muted">Agents:</span>
+            <span class="text-fg-default font-mono font-medium">{{
               job.agentCount
             }}</span>
           </div>

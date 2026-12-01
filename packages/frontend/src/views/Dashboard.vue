@@ -23,7 +23,7 @@ const { logLines, agentLogLines, selectedAgentIndex, selectedJob } =
     />
     <template v-else-if="selectedJob === undefined">
       <div
-        class="flex-1 min-h-0 flex items-center justify-center text-surface-500 text-sm"
+        class="flex-1 min-h-0 flex items-center justify-center text-fg-muted text-caption"
       >
         Select a crawl to view details and logs.
       </div>

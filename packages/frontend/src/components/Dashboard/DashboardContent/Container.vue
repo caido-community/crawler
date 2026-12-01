@@ -2,7 +2,7 @@
 import { CrawlJobDetail, LogPanel } from "@/components/Dashboard";
 import type { CrawlJob, CrawlLogEntry } from "@/types";
 
-defineProps<{
+const { job, selectedAgentIndex, logLines, agentLogLines } = defineProps<{
   job: CrawlJob;
   selectedAgentIndex: number;
   logLines: CrawlLogEntry[];
@@ -24,10 +24,10 @@ defineEmits<{
       />
     </div>
     <div class="w-1/2 flex flex-col min-h-0 gap-2">
-      <div class="h-1/2 min-h-[12rem] flex flex-col overflow-hidden">
+      <div class="h-1/2 min-h-42 flex flex-col overflow-hidden">
         <LogPanel title="General Logs" :lines="logLines" />
       </div>
-      <div class="h-1/2 min-h-[12rem] flex flex-col overflow-hidden">
+      <div class="h-1/2 min-h-42 flex flex-col overflow-hidden">
         <LogPanel
           :title="`Crawl Agent ${selectedAgentIndex} Logs`"
           :lines="agentLogLines"

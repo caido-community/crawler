@@ -58,7 +58,7 @@ const contextMenuItems = computed(() => [
   {
     label: "Delete",
     icon: "fas fa-trash",
-    class: "text-red-400",
+    class: "text-fg-danger",
     command: () => {
       const id = contextMenuJobId.value;
       if (id !== undefined) jobsStore.deleteJob(id);
@@ -93,9 +93,9 @@ const onContextMenu = (event: MouseEvent, jobId: string) => {
           <Button
             :class="[
               selectedJobId === job.id
-                ? '!border-secondary-400'
-                : '!border-surface-700',
-              '!bg-surface-900 border-[1px] rounded-md !ring-0',
+                ? '!border-line-selected'
+                : '!border-line-subtle',
+              '!bg-surface-page border rounded !ring-0',
             ]"
             severity="contrast"
             size="small"
@@ -114,7 +114,7 @@ const onContextMenu = (event: MouseEvent, jobId: string) => {
                 <InputText
                   :id="`rename-input-${job.id}`"
                   v-model="editingTitle"
-                  class="!py-0 !h-6 !text-sm !w-32"
+                  class="!py-0 !h-6 !text-caption !w-32"
                   @blur="saveRename(job.id)"
                   @keydown.enter="saveRename(job.id)"
                   @keydown.escape="editingJobId = undefined"

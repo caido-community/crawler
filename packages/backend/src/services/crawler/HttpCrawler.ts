@@ -35,7 +35,6 @@ import type {
   CrawlingContext,
   EventData,
   HttpCrawlerInternalOptions,
-  LinkStrategy,
 } from "./types";
 
 /**
@@ -543,7 +542,7 @@ export class HttpCrawler implements CrawlerInterface {
     links = filterLinksByStrategy(
       links,
       response.url,
-      options.strategy as LinkStrategy | undefined,
+      options.strategy,
       this.options.sameDomainOnly,
     );
 
@@ -611,6 +610,7 @@ export class HttpCrawler implements CrawlerInterface {
       return `${prefix} ${message}`;
     };
 
+    /* eslint-disable no-console -- the logger's sink is the console by design; it is the one place the plugin writes there */
     return {
       debug: (message: string, data?: Record<string, unknown>) => {
         if (shouldLog("debug")) {
@@ -633,6 +633,7 @@ export class HttpCrawler implements CrawlerInterface {
         }
       },
     };
+    /* eslint-enable no-console */
   }
 
   /**

@@ -5,13 +5,10 @@ import { nextTick, onMounted, ref, watch } from "vue";
 import type { CrawlLogEntry } from "@/types";
 import { getLogLabel, getLogLineClass } from "@/utils/logLineUtils";
 
-const props = withDefaults(
-  defineProps<{
-    lines: CrawlLogEntry[];
-    title?: string;
-  }>(),
-  { title: "Logs" },
-);
+const { lines, title = "Logs" } = defineProps<{
+  lines: CrawlLogEntry[];
+  title?: string;
+}>();
 
 const scrollContainerRef = ref<HTMLElement | undefined>(undefined);
 const userScrolledUp = ref(false);
@@ -33,7 +30,7 @@ const onScroll = () => {
 };
 
 watch(
-  () => props.lines.length,
+  () => lines.length,
   () => {
     nextTick(() => scrollToBottom());
   },
@@ -54,14 +51,14 @@ onMounted(() => {
     }"
   >
     <template #header>
-      <div class="py-2 px-3 text-sm font-medium text-surface-300">
+      <div class="py-2 px-3 text-caption font-medium text-fg-subtle">
         {{ title }}
       </div>
     </template>
     <template #content>
       <div
         ref="scrollContainerRef"
-        class="flex-1 overflow-y-auto p-2 font-mono text-xs bg-surface-900 rounded border border-surface-700"
+        class="flex-1 overflow-y-auto p-2 font-mono text-caption bg-surface-page rounded border border-line-subtle"
         @scroll="onScroll"
       >
         <div
@@ -80,7 +77,7 @@ onMounted(() => {
           </span>
           <span>{{ entry.line }}</span>
         </div>
-        <div v-if="lines.length === 0" class="text-surface-500">
+        <div v-if="lines.length === 0" class="text-fg-muted">
           No log entries yet.
         </div>
       </div>

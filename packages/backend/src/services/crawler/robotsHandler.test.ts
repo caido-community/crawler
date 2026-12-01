@@ -2,7 +2,7 @@
  * Tests for RobotsHandler class
  */
 
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, type Mock, vi } from "vitest";
 
 import { ResponseData } from "../../models";
 import { type HttpClient } from "../../repositories";
@@ -16,7 +16,7 @@ vi.mock("../../repositories", () => ({
 
 describe("RobotsHandler", () => {
   let handler: RobotsHandler;
-  let mockHttpClient: { get: ReturnType<typeof vi.fn> };
+  let mockHttpClient: { get: Mock };
 
   beforeEach(() => {
     mockHttpClient = {
