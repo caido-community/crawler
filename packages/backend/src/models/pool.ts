@@ -47,7 +47,7 @@ export class ConcurrencyPool {
   private completedTasks: number = 0;
   private failedTasks: number = 0;
   private currentConcurrency: number;
-  private autoscaleTimer: ReturnType<typeof setInterval> | undefined;
+  private autoscaleTimer: Timeout | undefined;
   private taskDurations: number[] = [];
 
   constructor(options: ConcurrencyPoolOptions = {}) {
@@ -107,7 +107,7 @@ export class ConcurrencyPool {
   addTask<T>(task: TaskFunction<T>): Promise<T> {
     return new Promise<T>((resolve, reject) => {
       this.taskQueue.push({
-        task: task as TaskFunction<unknown>,
+        task: task,
         resolve: resolve as (value: unknown) => void,
         reject,
         createdAt: Date.now(),
@@ -176,7 +176,7 @@ export class ConcurrencyPool {
 
         const duration = Date.now() - startTime;
         this.recordSuccess(duration);
-        queuedTask.resolve(result as T);
+        queuedTask.resolve(result);
       } catch (error) {
         const duration = Date.now() - startTime;
         this.recordFailure(duration);

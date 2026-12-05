@@ -34,8 +34,8 @@ const deleteAllClick = () => {
     <template #content>
       <div class="flex justify-between items-center p-4">
         <div>
-          <h3 class="text-lg font-semibold text-surface-200">Crawl Jobs</h3>
-          <p class="text-sm text-surface-400">
+          <h3 class="text-heading font-bold text-fg-default">Crawl Jobs</h3>
+          <p class="text-caption text-fg-muted">
             Running and completed crawls. Select one to view details and logs.
           </p>
         </div>

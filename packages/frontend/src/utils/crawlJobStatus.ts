@@ -5,37 +5,37 @@ type CrawlJobStatus = CrawlJob["status"];
 export function getStatusColor(status: CrawlJobStatus): string {
   switch (status) {
     case "running":
-      return "bg-secondary-500";
+      return "bg-fill-secondary";
     case "paused":
-      return "bg-yellow-500";
+      return "bg-fill-info";
     case "completed":
-      return "bg-success-500";
+      return "bg-fill-success";
     case "failed":
-      return "bg-red-500";
+      return "bg-fill-danger";
     case "cancelled":
-      return "bg-orange-500";
+      return "bg-fill-warn";
     default:
-      return "bg-surface-400";
+      return "bg-fill-neutral";
   }
 }
 
 export function getAgentDotClass(status: CrawlJobStatus): string {
-  if (status === "completed") return "bg-success-500";
-  if (status === "failed") return "bg-red-500";
-  if (status === "cancelled") return "bg-orange-500";
-  if (status === "running") return "bg-secondary-500";
-  if (status === "paused") return "bg-yellow-500";
-  return "bg-surface-500";
+  if (status === "completed") return "bg-fill-success";
+  if (status === "failed") return "bg-fill-danger";
+  if (status === "cancelled") return "bg-fill-warn";
+  if (status === "running") return "bg-fill-secondary";
+  if (status === "paused") return "bg-fill-info";
+  return "bg-fill-neutral";
 }
 
 export function getAgentDotClassFromAgentStatus(
   status: CrawlJobAgentStatus,
 ): string {
-  if (status === "completed") return "bg-success-500";
-  if (status === "running") return "bg-secondary-500";
-  if (status === "paused") return "bg-yellow-500";
-  if (status === "stopped") return "bg-red-500";
-  return "bg-surface-500";
+  if (status === "completed") return "bg-fill-success";
+  if (status === "running") return "bg-fill-secondary";
+  if (status === "paused") return "bg-fill-info";
+  if (status === "stopped") return "bg-fill-danger";
+  return "bg-fill-neutral";
 }
 
 export function getProgressPercent(job: CrawlJob): number {

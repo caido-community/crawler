@@ -4,6 +4,8 @@
  * Provides pub/sub pattern for decoupled communication between components.
  */
 
+import { requireSDK } from "../sdk";
+
 import type { EventPayload, EventType } from "./types";
 
 type AnyHandler = (event: unknown) => void;
@@ -87,7 +89,7 @@ class EventBusClass {
           toRemove.push(sub);
         }
       } catch (error) {
-        console.error(
+        requireSDK().console.error(
           `Error in event handler for ${event.type}: ${String(error)}`,
         );
       }

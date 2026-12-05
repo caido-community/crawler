@@ -34,13 +34,13 @@ const handleHttpqlFilterBlur = (event: Event) => {
   <div class="flex flex-col gap-6 p-4">
     <div class="flex flex-col gap-4">
       <div
-        class="flex items-start justify-between gap-4 py-3 border-b border-surface-700"
+        class="flex items-start justify-between gap-4 py-3 border-b border-line-subtle"
       >
         <div class="flex flex-col gap-0.5 min-w-0">
-          <label class="text-sm font-medium text-surface-200">
+          <label class="text-caption font-medium text-fg-default">
             Enable auto-crawl on new hosts
           </label>
-          <p class="text-xs text-surface-500">
+          <p class="text-caption text-fg-muted">
             Start a crawl automatically when traffic to a new host is seen.
           </p>
         </div>
@@ -50,13 +50,13 @@ const handleHttpqlFilterBlur = (event: Event) => {
         />
       </div>
       <div
-        class="flex items-start justify-between gap-4 py-3 border-b border-surface-700"
+        class="flex items-start justify-between gap-4 py-3 border-b border-line-subtle"
       >
         <div class="flex flex-col gap-0.5 min-w-0">
-          <label class="text-sm font-medium text-surface-200">
+          <label class="text-caption font-medium text-fg-default">
             Crawl in-scope only
           </label>
-          <p class="text-xs text-surface-500">
+          <p class="text-caption text-fg-muted">
             Limit discovered URLs to the current project scope.
           </p>
         </div>
@@ -66,13 +66,13 @@ const handleHttpqlFilterBlur = (event: Event) => {
         />
       </div>
       <div
-        class="flex items-start justify-between gap-4 py-3 border-b border-surface-700"
+        class="flex items-start justify-between gap-4 py-3 border-b border-line-subtle"
       >
         <div class="flex flex-col gap-0.5 min-w-0">
-          <label class="text-sm font-medium text-surface-200">
+          <label class="text-caption font-medium text-fg-default">
             Respect robots.txt
           </label>
-          <p class="text-xs text-surface-500">
+          <p class="text-caption text-fg-muted">
             Skip URLs disallowed by the site's robots.txt.
           </p>
         </div>
@@ -85,7 +85,7 @@ const handleHttpqlFilterBlur = (event: Event) => {
 
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-surface-300">Max Depth</label>
+        <label class="text-caption font-medium text-fg-subtle">Max Depth</label>
         <InputNumber
           :model-value="configStore.config.maxDepth"
           :min="1"
@@ -94,7 +94,7 @@ const handleHttpqlFilterBlur = (event: Event) => {
         />
       </div>
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-surface-300">Max Pages</label>
+        <label class="text-caption font-medium text-fg-subtle">Max Pages</label>
         <InputNumber
           :model-value="configStore.config.maxPagesPerDomain"
           :min="1"
@@ -105,7 +105,9 @@ const handleHttpqlFilterBlur = (event: Event) => {
         />
       </div>
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-surface-300">Delay (ms)</label>
+        <label class="text-caption font-medium text-fg-subtle"
+          >Delay (ms)</label
+        >
         <InputNumber
           :model-value="configStore.config.requestDelay"
           :min="0"
@@ -116,7 +118,7 @@ const handleHttpqlFilterBlur = (event: Event) => {
         />
       </div>
       <div class="flex flex-col gap-1">
-        <label class="text-sm font-medium text-surface-300"
+        <label class="text-caption font-medium text-fg-subtle"
           >Manual crawl agents</label
         >
         <InputNumber
@@ -131,7 +133,7 @@ const handleHttpqlFilterBlur = (event: Event) => {
     </div>
 
     <div class="flex flex-col gap-1">
-      <label class="text-sm font-medium text-surface-300">User Agent</label>
+      <label class="text-caption font-medium text-fg-subtle">User Agent</label>
       <InputText
         :model-value="configStore.config.userAgent"
         class="w-full"
@@ -140,29 +142,31 @@ const handleHttpqlFilterBlur = (event: Event) => {
     </div>
 
     <div class="flex flex-col gap-1">
-      <label class="text-sm font-medium text-surface-300">HTTPQL filter</label>
+      <label class="text-caption font-medium text-fg-subtle"
+        >HTTPQL filter</label
+      >
       <InputText
         :model-value="configStore.config.httpqlFilter ?? ''"
-        class="w-full font-mono text-sm"
+        class="w-full font-mono text-caption"
         placeholder='e.g. req.host.ne:"admin.example.com"'
         @blur="handleHttpqlFilterBlur"
       />
-      <p class="text-xs text-surface-500">
+      <p class="text-caption text-fg-muted">
         Only crawl URLs matching this HTTPQL query. Leave empty to crawl all.
         Use AND to combine (e.g. req.host.ne:"admin.x.com" AND
         req.path.cont:"/api").
       </p>
     </div>
 
-    <div class="flex flex-col gap-4 pt-4 mt-4 border-t border-surface-700">
+    <div class="flex flex-col gap-4 pt-4 mt-4 border-t border-line-subtle">
       <div
-        class="flex items-start justify-between gap-4 py-3 border-b border-surface-700"
+        class="flex items-start justify-between gap-4 py-3 border-b border-line-subtle"
       >
         <div class="flex flex-col gap-0.5 min-w-0">
-          <label class="text-sm font-medium text-surface-200">
+          <label class="text-caption font-medium text-fg-default">
             Developer mode
           </label>
-          <p class="text-xs text-surface-500">
+          <p class="text-caption text-fg-muted">
             Show extra options for testing (e.g. disable HTTP history for
             seeds).
           </p>
@@ -174,13 +178,13 @@ const handleHttpqlFilterBlur = (event: Event) => {
       </div>
       <template v-if="configStore.config.devMode">
         <div
-          class="flex items-start justify-between gap-4 py-3 border-b border-surface-700"
+          class="flex items-start justify-between gap-4 py-3 border-b border-line-subtle"
         >
           <div class="flex flex-col gap-0.5 min-w-0">
-            <label class="text-sm font-medium text-surface-200">
+            <label class="text-caption font-medium text-fg-default">
               Disable HTTP history for crawl seeds
             </label>
-            <p class="text-xs text-surface-500">
+            <p class="text-caption text-fg-muted">
               Manual crawls use only the start URL as seed; no URLs from HTTP
               history.
             </p>

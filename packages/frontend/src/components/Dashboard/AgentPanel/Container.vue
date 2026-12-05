@@ -27,13 +27,10 @@ function agentStatusLabel(status: CrawlJobAgentStatus | undefined): string {
   }
 }
 
-const props = withDefaults(
-  defineProps<{
-    job: CrawlJob;
-    selectedAgentIndex: number;
-  }>(),
-  { selectedAgentIndex: 1 },
-);
+const { job, selectedAgentIndex = 1 } = defineProps<{
+  job: CrawlJob;
+  selectedAgentIndex?: number;
+}>();
 
 const emit = defineEmits<{
   selectAgent: [index: number];
@@ -42,10 +39,10 @@ const emit = defineEmits<{
 const jobsStore = useJobsStore();
 const agentStatuses = ref<CrawlJobAgent[]>([]);
 
-const agentCount = computed(() => props.job.agentCount ?? 0);
+const agentCount = computed(() => job.agentCount ?? 0);
 
 const fetchAgentStatuses = async () => {
-  const list = await jobsStore.getJobAgents(props.job.id);
+  const list = await jobsStore.getJobAgents(job.id);
   agentStatuses.value = list;
 };
 
@@ -57,14 +54,14 @@ const dotClass = (agentId: number) => {
   if (status !== undefined) {
     return getAgentDotClassFromAgentStatus(status);
   }
-  return getAgentDotClass(props.job.status);
+  return getAgentDotClass(job.status);
 };
 
 const isAgentRunning = (agentId: number) => agentStatus(agentId) === "running";
 const isAgentPaused = (agentId: number) => agentStatus(agentId) === "paused";
-const isJobPaused = computed(() => props.job.status === "paused");
+const isJobPaused = computed(() => job.status === "paused");
 const canShowAgentControls = computed(
-  () => props.job.status === "running" || props.job.status === "paused",
+  () => job.status === "running" || job.status === "paused",
 );
 const canControlAgent = (agentId: number) => {
   const s = agentStatus(agentId);
@@ -82,7 +79,7 @@ const stoppingAgentId = ref<number | undefined>();
 const handlePause = async (agentId: number) => {
   if (pausingAgentId.value !== undefined) return;
   pausingAgentId.value = agentId;
-  await jobsStore.pauseAgent(props.job.id, agentId);
+  await jobsStore.pauseAgent(job.id, agentId);
   await fetchAgentStatuses();
   pausingAgentId.value = undefined;
 };
@@ -90,18 +87,18 @@ const handlePause = async (agentId: number) => {
 const handleResume = async (agentId: number) => {
   if (resumingAgentId.value !== undefined) return;
   resumingAgentId.value = agentId;
-  await jobsStore.resumeAgent(props.job.id, agentId);
+  await jobsStore.resumeAgent(job.id, agentId);
   await fetchAgentStatuses();
   resumingAgentId.value = undefined;
 };
 
 onMounted(() => fetchAgentStatuses());
 watch(
-  () => props.job.id,
+  () => job.id,
   () => fetchAgentStatuses(),
 );
 watch(
-  () => props.job.status,
+  () => job.status,
   (status) => {
     if (
       status === "completed" ||
@@ -117,7 +114,7 @@ const handleStop = (agentId: number) => {
   if (stoppingAgentId.value !== undefined) return;
   stoppingAgentId.value = agentId;
   jobsStore
-    .stopAgent(props.job.id, agentId)
+    .stopAgent(job.id, agentId)
     .then(() => fetchAgentStatuses())
     .finally(() => {
       stoppingAgentId.value = undefined;
@@ -127,7 +124,7 @@ const handleStop = (agentId: number) => {
 
 <template>
   <div class="flex flex-col h-full min-h-0">
-    <span class="text-sm font-medium text-surface-300 px-2 pb-2 shrink-0"
+    <span class="text-caption font-medium text-fg-subtle px-2 pb-2 shrink-0"
       >Agents</span
     >
     <div
@@ -140,19 +137,19 @@ const handleStop = (agentId: number) => {
         :class="[
           'flex items-center gap-2 w-full text-left px-3 py-2 rounded border shrink-0 transition-colors',
           selectedAgentIndex === i
-            ? 'bg-surface-800 border-secondary-500/50'
-            : 'bg-surface-800/80 border-surface-700 hover:border-surface-600',
+            ? 'bg-surface-raised border-line-selected/50'
+            : 'bg-surface-raised/80 border-line-subtle hover:border-line-default',
         ]"
       >
         <button
           type="button"
-          class="flex items-center gap-2 min-w-0 flex-1"
+          class="flex items-center gap-2 min-w-0 flex-1 cursor-pointer select-none"
           @click="selectAgent(i)"
         >
           <div :class="['w-2 h-2 rounded-full shrink-0', dotClass(i)]" />
-          <span class="text-sm text-surface-300 truncate">
+          <span class="text-caption text-fg-subtle truncate">
             Crawl Agent {{ i }}
-            <span class="text-surface-500 font-normal">
+            <span class="text-fg-muted font-regular">
               · {{ agentStatusLabel(agentStatus(i)) }}
             </span>
           </span>
@@ -166,7 +163,7 @@ const handleStop = (agentId: number) => {
             v-if="
               canShowAgentControls && canControlAgent(i) && isAgentRunning(i)
             "
-            severity="secondary"
+            severity="contrast"
             outlined
             size="small"
             icon="fas fa-pause"
@@ -178,7 +175,7 @@ const handleStop = (agentId: number) => {
             v-if="
               canShowAgentControls && canControlAgent(i) && isAgentPaused(i)
             "
-            severity="secondary"
+            severity="contrast"
             outlined
             size="small"
             icon="fas fa-play"
@@ -200,7 +197,7 @@ const handleStop = (agentId: number) => {
         </div>
       </div>
     </div>
-    <p v-else class="text-xs text-surface-500 px-2 py-4 shrink-0">
+    <p v-else class="text-caption text-fg-muted px-2 py-4 shrink-0">
       No agents for this crawl.
     </p>
   </div>

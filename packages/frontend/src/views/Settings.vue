@@ -19,10 +19,10 @@ useSettings();
       <template #content>
         <div class="flex justify-between items-center p-4">
           <div>
-            <h3 class="text-lg font-semibold text-surface-200">
+            <h3 class="text-heading font-bold text-fg-default">
               Crawler Settings
             </h3>
-            <p class="text-sm text-surface-400">
+            <p class="text-caption text-fg-muted">
               Configure crawler behavior, limits, and auto-crawl options.
             </p>
           </div>

@@ -90,6 +90,7 @@ export class DefaultLogger implements Logger {
 
     const formatted = this.formatEntry(entry);
 
+    /* eslint-disable no-console -- the logger's sink is the console by design; it is the one place the plugin writes there */
     switch (level) {
       case "debug":
       case "info":
@@ -101,6 +102,7 @@ export class DefaultLogger implements Logger {
       case "error":
         console.error(formatted);
         break;
+      /* eslint-enable no-console */
       case "silent":
         // No output for silent level
         break;
